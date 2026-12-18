@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>"What, Not When" — Five Interactive Pure-Physics Evolution Worlds</title>
+<meta name="description" content="Explore five self-contained interactive evolutionary simulations accompanying the preprint 'What, Not When': Convergent Evolutionary Ladders, Path-Dependent Divergence, and Finite Nesting Bounds Across Five Pure-Physics Universes.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="&quot;What, Not When&quot; — Five Interactive Evolution Worlds">
+<meta property="og:description" content="Zero hardcoded biological, linguistic, or technological milestones. Watch five pure-physics worlds climb from dead monomers to deliberate fire-making directly in your browser.">
+<meta property="og:url" content="https://canoir.github.io/what-not-when-evolution/">
+<style>
+  :root {
+    --cream: #FAF7F0;
+    --white: #FFFFFF;
+    --ink: #1C1917;
+    --muted: #57534E;
+    --fire: #C2410C;
+    --green-dark: #047857;
+    --blue: #2563EB;
+    --purple: #7C3AED;
+    --amber-soft: #FEF3C7;
+    --green-soft: #D1FAE5;
+    --shadow: 4px 4px 0 #1C1917;
+    --shadow-sm: 2px 2px 0 #1C1917;
+    --radius: 16px;
+    --sans: ui-rounded, "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid var(--purple);
+    outline-offset: 3px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    top: -64px;
+    z-index: 100;
+    min-height: 44px;
+    padding: 10px 16px;
+    background: var(--ink);
+    color: var(--cream);
+    font-weight: 800;
+    text-decoration: none;
+    border-radius: 999px;
+  }
+
+  .skip-link:focus {
+    top: 12px;
+  }
+
+  .page-shell {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 18px 20px 28px;
+  }
+
+  /* Compact header bar */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .brand-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .badge-title {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 5px 12px;
+    background: var(--ink);
+    color: var(--cream);
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: -0.01em;
+    border-radius: 999px;
+  }
+
+  .doi-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 5px 12px;
+    background: var(--amber-soft);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .top-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pill-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    background: var(--white);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.86rem;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.14s ease;
+  }
+
+  /* Asymmetric 2-column workbench */
+  .workbench {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+    gap: 24px;
+    align-items: start;
+    padding-top: 22px;
+  }
+
+  .intro-column {
+    display: grid;
+    gap: 16px;
+  }
+
+  .kicker {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--fire);
+  }
+
+  h1 {
+    margin: 4px 0 0;
+    font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+
+  .lead {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 0.99rem;
+    max-width: 58ch;
+  }
+
+  /* Featured Flagship Card */
+  .flagship-card {
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px 20px;
+    display: grid;
+    gap: 12px;
+  }
+
+  .flagship-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .flagship-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 2px solid var(--ink);
+    background: var(--amber-soft);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .dot-live {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--fire);
+    flex-shrink: 0;
+  }
+
+  .flagship-tag {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .flagship-card h2 {
+    margin: 0;
+    font-size: 1.32rem;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+
+  .flagship-desc {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.93rem;
+  }
+
+  .outcome-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .outcome-chip {
+    background: var(--cream);
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    padding: 8px 10px;
+  }
+
+  .outcome-val {
+    display: block;
+    font-family: var(--mono);
+    font-size: 1.05rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  .outcome-lbl {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--muted);
+    line-height: 1.25;
+  }
+
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding-top: 2px;
+  }
+
+  .cta-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 10px 18px;
+    background: var(--fire);
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.95rem;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.14s ease;
+  }
+
+  .cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 10px 16px;
+    background: var(--green-soft);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.9rem;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.14s ease;
+  }
+
+  /* Stats bar */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat-box {
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    padding: 10px 12px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .stat-num {
+    display: block;
+    font-family: var(--mono);
+    font-size: 1.15rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+
+  .stat-cap {
+    display: block;
+    font-size: 0.77rem;
+    color: var(--muted);
+    line-height: 1.25;
+    margin-top: 2px;
+  }
+
+  /* Right column: 5-world interactive ladder */
+  .ladder-panel {
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px 18px 16px;
+  }
+
+  .ladder-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .ladder-head h2 {
+    margin: 0;
+    font-size: 1.12rem;
+    letter-spacing: -0.01em;
+  }
+
+  .ladder-sub {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .world-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .world-link {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    min-height: 68px;
+    padding: 12px 14px;
+    background: var(--cream);
+    color: var(--ink);
+    text-decoration: none;
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.14s ease;
+  }
+
+  .world-link.is-featured {
+    background: var(--amber-soft);
+  }
+
+  .stamp-num {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    font-family: var(--mono);
+    font-size: 0.92rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    background: var(--white);
+    color: var(--ink);
+  }
+
+  .stamp-green { background: var(--green-dark); color: var(--white); }
+  .stamp-fire { background: var(--fire); color: var(--white); }
+  .stamp-blue { background: var(--blue); color: var(--white); }
+  .stamp-purple { background: var(--purple); color: var(--white); }
+  .stamp-ink { background: var(--ink); color: var(--cream); }
+
+  .world-body {
+    min-width: 0;
+  }
+
+  .world-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .world-title {
+    font-weight: 800;
+    font-size: 0.98rem;
+    line-height: 1.25;
+  }
+
+  .world-chip {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1.5px solid var(--ink);
+    background: var(--white);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .world-desc {
+    margin: 3px 0 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.35;
+  }
+
+  .world-go {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: 10px;
+    border: 2px solid var(--ink);
+    background: var(--white);
+    font-family: var(--mono);
+    font-weight: 800;
+    font-size: 0.86rem;
+    white-space: nowrap;
+  }
+
+  /* Footer */
+  .site-footer {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 2px solid var(--ink);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .footer-links a {
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pill-link:hover,
+    .cta-primary:hover,
+    .cta-secondary:hover,
+    .world-link:hover {
+      transform: translate(-1px, -1px);
+    }
+  }
+
+  .pill-link:active,
+  .cta-primary:active,
+  .cta-secondary:active {
+    transform: scale(0.98);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pill-link,
+    .cta-primary,
+    .cta-secondary,
+    .world-link {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 980px) {
+    .workbench {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .page-shell {
+      padding: 14px 14px 24px;
+    }
+    .stats-bar {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .outcome-strip {
+      grid-template-columns: 1fr;
+    }
+    .world-link {
+      grid-template-columns: 42px minmax(0, 1fr);
+      gap: 10px;
+    }
+    .stamp-num {
+      width: 40px;
+      height: 40px;
+      font-size: 0.84rem;
+    }
+    .world-go {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#interactive-worlds">Skip to interactive worlds</a>
+
+<div class="page-shell">
+  <header class="topbar">
+    <div class="brand-meta">
+      <span class="badge-title">&ldquo;What, Not When&rdquo;</span>
+      <a class="doi-pill" href="https://doi.org/10.5281/zenodo.25362900" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25362900</a>
+    </div>
+    <nav class="top-links" aria-label="Publication and Researcher Links">
+      <a class="pill-link" href="https://zenodo.org/records/25362900/files/paper.pdf" target="_blank" rel="noopener">Paper PDF</a>
+      <a class="pill-link" href="https://doi.org/10.5281/zenodo.25362900" target="_blank" rel="noopener">Zenodo Record</a>
+      <a class="pill-link" href="https://github.com/Canoir/what-not-when-evolution" target="_blank" rel="noopener">GitHub Repo</a>
+      <a class="pill-link" href="https://orcid.org/0009-0006-4036-7052" target="_blank" rel="noopener">ORCID</a>
+    </nav>
+  </header>
+
+  <main class="workbench">
+    <section class="intro-column" aria-labelledby="hero-heading">
+      <div>
+        <p class="kicker">Pure-Physics Emergence Workbench &middot; Preprint Companion</p>
+        <h1 id="hero-heading">Simple local rules. Convergent milestones. Divergent paths.</h1>
+        <p class="lead">
+          Each interactive world below runs directly in your browser from the five C++20 pure-physics substrates accompanying
+          <em>&ldquo;What, Not When&rdquo;</em>&mdash;with zero hardcoded biological, linguistic, or technological targets.
+        </p>
+      </div>
+
+      <article class="flagship-card" aria-labelledby="flagship-title">
+        <div class="flagship-top">
+          <span class="flagship-label"><span class="dot-live" aria-hidden="true"></span>Flagship Unified Planet</span>
+          <span class="flagship-tag">pop = 0 &rarr; W1&ndash;W7</span>
+        </div>
+        <h2 id="flagship-title">OMNI-WORLD Live: Dead Soup to Thinking Fire-Makers</h2>
+        <p class="flagship-desc">
+          Forty worlds starting from empty monomer soup climb seven transitions against five causal ablations without scripted goals or lightning ignition.
+        </p>
+        <div class="outcome-strip">
+          <div class="outcome-chip">
+            <span class="outcome-val">100%</span>
+            <span class="outcome-lbl">Autocatalysis &amp; signaling (40/40)</span>
+          </div>
+          <div class="outcome-chip">
+            <span class="outcome-val">80.0%</span>
+            <span class="outcome-lbl">Zero-lightning friction fire (32/40)</span>
+          </div>
+          <div class="outcome-chip">
+            <span class="outcome-val">80.8%</span>
+            <span class="outcome-lbl">Cross-world dialect divergence</span>
+          </div>
+        </div>
+        <div class="cta-row">
+          <a class="cta-primary" href="omni_world_live.html">Launch OMNI-WORLD Live &rarr;</a>
+          <a class="cta-secondary" href="story_mode_eli5.html">Start With 5-Year-Old Story Mode</a>
+        </div>
+      </article>
+
+      <div class="stats-bar" aria-label="Study Scale Summary">
+        <div class="stat-box">
+          <span class="stat-num">&gt;750</span>
+          <span class="stat-cap">Simulated worlds</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">5</span>
+          <span class="stat-cap">Pure-physics substrates</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">6 + 7</span>
+          <span class="stat-cap">Theorems &amp; lemmas</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">0</span>
+          <span class="stat-cap">Hardcoded milestones</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="interactive-worlds" class="ladder-panel" aria-labelledby="ladder-heading">
+      <div class="ladder-head">
+        <h2 id="ladder-heading">5-World Interactive Ladder</h2>
+        <span class="ladder-sub">Self-contained &middot; Offline capable</span>
+      </div>
+
+      <ol class="world-list">
+        <li>
+          <a class="world-link" href="story_mode_eli5.html">
+            <span class="stamp-num stamp-green">01</span>
+            <span class="world-body">
+              <span class="world-title-row">
+                <span class="world-title">5-Year-Old Story Mode</span>
+                <span class="world-chip">ELI5 &middot; ~230 KB</span>
+              </span>
+              <span class="world-desc">Picture-book interactive tour of empty toy boxes, the Goldilocks dial, and alien transplants with zero jargon.</span>
+            </span>
+            <span class="world-go" aria-hidden="true">Open &rarr;</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="world-link is-featured" href="omni_world_live.html">
+            <span class="stamp-num stamp-fire">02</span>
+            <span class="world-body">
+              <span class="world-title-row">
+                <span class="world-title">OMNI-WORLD Live</span>
+                <span class="world-chip">W1&ndash;W7 &middot; ~3.4 MB</span>
+              </span>
+              <span class="world-desc">Unified pop = 0 planet climbing from dead {A, B, C} monomers through ablations to deliberate friction fire.</span>
+            </span>
+            <span class="world-go" aria-hidden="true">Open &rarr;</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="world-link" href="hearth_world_live.html">
+            <span class="stamp-num stamp-fire">03</span>
+            <span class="world-body">
+              <span class="world-title-row">
+                <span class="world-title">Hearth-World Live</span>
+                <span class="world-chip">Thermodynamics &middot; ~1.5 MB</span>
+              </span>
+              <span class="world-desc">Cold winters, dry wood, golden cooked food, warmth-seeking, fuel-tending, and zero-lightning combustion.</span>
+            </span>
+            <span class="world-go" aria-hidden="true">Open &rarr;</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="world-link" href="grid_earth_live.html">
+            <span class="stamp-num stamp-blue">04</span>
+            <span class="world-body">
+              <span class="world-title-row">
+                <span class="world-title">Grid-Earth &amp; Play-God Sandbox</span>
+                <span class="world-chip">64&times;64 RNN &middot; ~7.0 MB</span>
+              </span>
+              <span class="world-desc">Spatial ecology with drifting sunlight, acoustic waves, 82.3% dialect divergence, and interactive parameter sliders.</span>
+            </span>
+            <span class="world-go" aria-hidden="true">Open &rarr;</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="world-link" href="evolution_visualizer.html">
+            <span class="stamp-num stamp-purple">05</span>
+            <span class="world-body">
+              <span class="world-title-row">
+                <span class="world-title">Dual-Universe Lab Dashboard</span>
+                <span class="world-chip">Univ A/B &middot; ~808 KB</span>
+              </span>
+              <span class="world-desc">Universe A (22-opcode digital ISA) &amp; Universe B (RAF chemistry), Edge of Chaos, transplants &amp; finite nesting bounds.</span>
+            </span>
+            <span class="world-go" aria-hidden="true">Open &rarr;</span>
+          </a>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Amir Hossein Vahedi &middot; Independent Researcher &middot; MIT (code) / CC-BY-4.0 (paper)</span>
+    <nav class="footer-links" aria-label="Archive Links">
+      <a href="https://doi.org/10.5281/zenodo.25362900" target="_blank" rel="noopener">Zenodo v1</a>
+      <a href="https://github.com/Canoir/what-not-when-evolution" target="_blank" rel="noopener">Source &amp; C++20 Code</a>
+      <a href="https://orcid.org/0009-0006-4036-7052" target="_blank" rel="noopener">ORCID 0009-0006-4036-7052</a>
+    </nav>
+  </footer>
+</div>
+</body>
+</html>
