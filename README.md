@@ -3,11 +3,13 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25362900.svg)](https://doi.org/10.5281/zenodo.25362900)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--4036--7052-A6CE39.svg)](https://orcid.org/0009-0006-4036-7052)
 [![License: MIT / CC-BY-4.0](https://img.shields.io/badge/License-MIT%20(code)%20%2F%20CC--BY--4.0%20(paper)-blue.svg)](LICENSE)
+[![Live Interactive Demo](https://img.shields.io/badge/Live%20Demo-5%20Interactive%20Worlds-C2410C.svg)](https://canoir.github.io/what-not-when-evolution/)
 
 **Author:** **Amir Hossein Vahedi** — Independent Researcher ([work.vahedi@gmail.com](mailto:work.vahedi@gmail.com))  
 **ORCID:** [0009-0006-4036-7052](https://orcid.org/0009-0006-4036-7052)  
 **Preprint (Zenodo v1):** [https://zenodo.org/records/25362900](https://zenodo.org/records/25362900) (`10.5281/zenodo.25362900`)  
 **Full-Text PDF:** [Zenodo PDF](https://zenodo.org/records/25362900/files/paper.pdf) · [Local Copy (`paper/paper.pdf`)](paper/paper.pdf)  
+**Live Interactive Worlds:** [canoir.github.io/what-not-when-evolution](https://canoir.github.io/what-not-when-evolution/) (5 browser-runnable pure-physics simulations)  
 **OpenAIRE Research Graph:** [Explore Record](https://explore.openaire.eu/search/result?pid=10.5281/zenodo.25362900)  
 
 ---
@@ -40,6 +42,21 @@ This repository contains the manuscript, LaTeX sources, publication figures, fiv
 
 ![Full Evolution Ladder in OMNI-WORLD](paper/figures/fig_full_evolution_ladder.png)
 ![What Not When Functional Convergence vs Path-Dependent Divergence](paper/figures/fig2_what_not_when_convergence.png)
+
+---
+
+## Live Interactive Worlds
+
+Explore all five self-contained interactive visualizers directly in your browser (via GitHub Pages, no build or server required):
+
+| # | Interactive World | Focus | Live Link |
+| :--- | :--- | :--- | :--- |
+| **Hub** | **5-World Showcase Index** | Paper overview, metrics & direct launcher | [canoir.github.io/what-not-when-evolution/](https://canoir.github.io/what-not-when-evolution/) |
+| **01** | **5-Year-Old Story Mode** | Picture-book interactive tour, zero math jargon | [story_mode_eli5.html](https://canoir.github.io/what-not-when-evolution/story_mode_eli5.html) |
+| **02** | **OMNI-WORLD Live** | Unified `pop = 0` planet (`W1–W7`) vs. 5 causal ablations | [omni_world_live.html](https://canoir.github.io/what-not-when-evolution/omni_world_live.html) |
+| **03** | **Hearth-World Live** | Pure-thermodynamics warmth-seeking, fuel-tending & friction fire | [hearth_world_live.html](https://canoir.github.io/what-not-when-evolution/hearth_world_live.html) |
+| **04** | **Grid-Earth & Play-God Sandbox** | `64×64` spatial RNN ecology, dialects & interactive sliders | [grid_earth_live.html](https://canoir.github.io/what-not-when-evolution/grid_earth_live.html) |
+| **05** | **Dual-Universe Lab Dashboard** | Universe A (ISA), Universe B (`{A,B,C}` RAF), Edge of Chaos & bounds | [evolution_visualizer.html](https://canoir.github.io/what-not-when-evolution/evolution_visualizer.html) |
 
 ---
 
