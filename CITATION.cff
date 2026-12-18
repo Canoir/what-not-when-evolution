@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+title: '"What, Not When": Convergent Evolutionary Ladders, Path-Dependent Divergence, and Finite Nesting Bounds Across Five Pure-Physics Universes'
+message: "If you use this paper, formal framework, or simulator suite, please cite the Zenodo archive below."
+type: article
+authors:
+  - family-names: Vahedi
+    given-names: Amir Hossein
+    orcid: "https://orcid.org/0009-0006-4036-7052"
+    affiliation: "Independent Researcher"
+    email: "work.vahedi@gmail.com"
+date-released: "2026-12-18"
+version: "v1"
+doi: "10.5281/zenodo.25362900"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25362900"
+    description: "Version v1 DOI on Zenodo"
+  - type: doi
+    value: "10.5281/zenodo.25362899"
+    description: "Concept DOI (all versions) on Zenodo"
+url: "https://zenodo.org/records/25362900"
+repository-code: "https://github.com/Canoir/what-not-when-evolution"
+license: "CC-BY-4.0"
+keywords:
+  - Artificial life
+  - Complex systems
+  - Major evolutionary transitions
+  - Autocatalytic sets
+  - Emergent thermodynamics
+  - Open-ended evolution
+  - Algorithmic logical depth

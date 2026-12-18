@@ -1,0 +1,31 @@
+# Compiled C++20 simulator binaries
+sim_universe_a
+sim_universe_b
+sim_grid_earth
+sim_hearth_world
+sim_omni_world
+*.exe
+*.out
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Generated simulation outputs & HTML artifacts
+results/
+scratch/
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+paper_print.html

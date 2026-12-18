@@ -1,0 +1,401 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+
+\title{``What, Not When'': Convergent Evolutionary Ladders, Path-Dependent Divergence, and Finite Nesting Bounds Across Five Pure-Physics Universes}
+\author{Amir Hossein Vahedi\\
+\small Independent Researcher \quad|\quad Email: \href{mailto:work.vahedi@gmail.com}{\texttt{work.vahedi@gmail.com}}\\
+\small ORCID: \href{https://orcid.org/0009-0006-4036-7052}{\texttt{0009-0006-4036-7052}} \quad|\quad GitHub: \href{https://github.com/canoir}{\texttt{github.com/canoir}}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When an adaptive universe starts from minimal local rules and zero hardcoded biological, linguistic, or technological objectives, what aspects of emergent complexity are inevitable and what aspects remain irreducibly contingent? We present a unified mathematical formalization and five independent $C\text{++}20$ simulation suites ($>750$ worlds total) demonstrating an asymmetric law of emergence: \emph{what} functional transitions appear is tightly constrained by prerequisite cut-sets, whereas \emph{when} they occur and \emph{how} they are implemented remain fundamentally unpredictable and microscopically divergent. Formally, we establish six theorems covering: (1) unbounded Bennett logical depth inside an Edge-of-Chaos phase window; (2) halting undecidability and heavy-tailed arrival dispersion of transition times alongside cut-set functional convergence; (3) cumulative memory ratchets driving super-exponential ignition regularized into stacked logistic S-curves; (4) non-ergodic counterfactual discovery (``what Earth missed'') bounded strictly by Axiom-Closure $\operatorname{Cl}(\mathcal{R})$; (5) a finite thermodynamic and information-theoretic depth ceiling $D_{\max} = \lfloor \log(B_0/B_{\min})/\log\gamma \rfloor < \infty$ on nested simulated worlds; and (6) physical ladder equivalence across seven major transitions ($W_1\text{--}W_7$). Experimentally, we validate these predictions across a 22-opcode digital instruction universe (Universe~A, $N=100$), a pure $\{A,B,C\}$ monomer artificial chemistry forming Hordijk--Steel autocatalytic sets (Universe~B, $N=100$), a spatial recurrent-neural ecosystem (Grid-Earth, $W=50$), a pure-thermodynamics combustion world (Hearth-World, $W=40$), and a unified planet starting at zero population ($\text{pop}=0$, OMNI-WORLD, $W=40$ vs.\ five ablation controls). Across independent worlds, functional milestones converge strongly ($100\%$ autocatalysis/abiogenesis/signaling and $80.0\%$ zero-lightning fire-making in OMNI-WORLD), while microscopic realizations diverge ($0.216$ genome Levenshtein similarity in Universe~A; $0.000$ median molecular Jaccard in Universe~B; $80.8\text{--}82.3\%$ cross-world dialect divergence in Grid-Earth and OMNI-WORLD). Equally important, we report negative and marginal outcomes transparently, including saturated ecological immunity against alien transplants ($1/20$ persistence in Grid-Earth vs.\ $93.3\%$ and $30/30$ in open-niche Universes~A/B), non-significant stepping-stone discovery shifts in Universe~A ($p=0.5960$), and weak nonlinear cue synergy ($\text{median}=0.0000\text{ bits}$) in small evolved neural controllers.
+\end{abstract}
+
+\paragraph{Keywords:} Artificial life; Complex systems; Major evolutionary transitions; Autocatalytic RAF sets; Emergent thermodynamics; Open-ended evolution; Algorithmic logical depth.
+
+\section{Introduction}
+
+A central open question in artificial life, evolutionary dynamics, and complex systems concerns the balance between physical necessity and historical contingency \citep{bedau2000,maynardsmith1995}. If we replay the tape of an evolutionary universe from minimal, local physical or algorithmic laws---without hardcoding organisms, goals, fire, language, or intelligence---should we expect the same functional structures to reappear, or does every history wander along an idiosyncratic trajectory?
+
+Recent empirical and theoretical work has illuminated pieces of this puzzle: minimal instruction sets and cellular automata support Turing universality \citep{turing1936,cook2004} and spontaneous self-replication \citep{aguerayarcas2024}; digital organisms acquire complex Boolean logic via selection on stepping stones \citep{lenski2003}; chemical reaction networks spontaneously self-organize into Reflexively Autocatalytic Food-generated (RAF) sets \citep{kauffman1986,hordijk2004}; dissipative physical systems channel free energy into self-copying configurations \citep{england2013}; and evolutionary transitions obey major prerequisite hierarchies \citep{maynardsmith1995,szathmary1987}. Yet these results are typically studied in isolation---either purely in abstract computation, purely in well-mixed chemistry, or purely in single-trait ecological models---leaving open whether one coherent theoretical framework explains \emph{both} the convergence of major functional transitions and the extreme variability of their timing, syntax, and counterfactual paths.
+
+Here we formalize and test the \textbf{``What, Not When''} thesis across mathematics and five zero-hardcoded-milestone computational universes:
+\begin{enumerate}
+  \item \textbf{Formal Theory (Section~\ref{sec:theory}):} Six theorems (supported by seven lemmas) proving that minimal $O(1)$-complexity rules generate unbounded logical depth only inside an Edge-of-Chaos window; that exact transition times (``when'') are undecidable and heavy-spread while prerequisite cut-sets (``what'') converge up to functional isomorphism; that cumulative memory induces hyperbolic ratchets damped into stacked S-curves; that single worlds miss reachable basins recoverable across ensembles and transplants while remaining strictly trapped inside Axiom-Closure $\operatorname{Cl}(\mathcal{R})$; and that nested simulated worlds hit a strict finite ceiling $D_{\max} < \infty$.
+  \item \textbf{Computational \& Chemical Substrates (Section~\ref{sec:ab}):} \emph{Universe~A} (a 22-opcode minimal digital ISA initialized from a logic-free self-replicator) and \emph{Universe~B} (a $100\%$ dead monomer $\{A,B,C\}$ chemostat), testing phase boundaries, functional convergence vs.\ sequence/molecular divergence, acceleration ratchets, and sham-controlled cross-world transplants.
+  \item \textbf{Embodied Pure-Physics Substrates (Section~\ref{sec:embodied}):} \emph{Grid-Earth} (spatial trophic ecology and acoustic dialect divergence), \emph{Hearth-World} (pure thermodynamics yielding warmth-seeking, fuel-tending, and deliberate zero-lightning ignition via multi-stroke friction, motivated by cooking energetics \citep{wrangham2009}), and \emph{OMNI-WORLD} (one unified planet starting from $\text{pop}=0$ dead prebiotic soup that climbs all seven transitions $W_1\text{--}W_7$, tested against five causal ablations).
+  \item \textbf{Transparent Negative Results \& Hard Limits (Section~\ref{sec:synthesis}):} We explicitly document every non-significant, marginal, or bounded result---including why saturated ecologies resist alien transplants, why direct mutations bypass stepping-stone merit in Universe~A, and why small recurrent networks show positive linear-horizon predictive gain without nonlinear XOR synergy.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Comparison of representative prior work against the unified framework presented in this study.}
+\label{tab:related}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Framework / Study & Substrate Scope & Formal Proofs & Cross-World & Causal Controls \\
+\midrule
+Avida \citep{lenski2003} & Digital Boolean logic & Empirical & Yes & Stepping-stone ablation \\
+BFF / Computational Life \citep{aguerayarcas2024} & Random self-replicators & Complexity heuristic & Limited & Entropy / length sweep \\
+Hordijk--Steel RAFs \citep{hordijk2004} & Chemical reaction graphs & Theorem on RAF prob. & Statistical & Catalytic knockout \\
+Major Transitions \citep{maynardsmith1995} & Conceptual evolutionary biology & Qualitative theory & N/A & Comparative biology \\
+\textbf{This Work (5 Universes)} & ISA, RAF, Ecology, Fire, $W_1\text{--}W_7$ & Theorems 1--6 (L1--L7) & Convergent + transplants & Multi-arm causal ablations \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Mathematical Formalization}
+\label{sec:theory}
+
+\subsection{Definitions}
+
+\begin{definition}[Generative Universe]
+A \emph{generative universe} is a discrete dynamical system $\mathcal{U} = (\Omega, \mathcal{R}, \mu_0, \mathcal{T})$, where $\Omega$ is a countable microstate space, $\mathcal{R}$ is a finite set of local transition rules, $\mu_0$ is an initial distribution supported on unstructured states (e.g., raw monomers or a logic-free replicator), and $\mathcal{T}: \Omega \to \Delta(\Omega)$ is the single-step transition operator generated by $\mathcal{R}$.
+\end{definition}
+
+\begin{definition}[Algorithmic Complexity and Logical Depth]
+Fix a prefix-free universal Turing machine $U$ \citep{turing1936}. The Kolmogorov complexity of rule set $\mathcal{R}$ is $K(\mathcal{R}) = \min\{|p| : U(p) = \langle \mathcal{R}\rangle\}$. Following \citet{bennett1988}, for significance parameter $s \in \mathbb{N}$, the \emph{logical depth} of state $x \in \Omega$ is
+\begin{equation}
+D_s(x) = \min \left\{ \operatorname{time}_U(p) \;:\; U(p) = x,\; |p| \le K(x) + s \right\}.
+\end{equation}
+Logical depth separates trivial fixed points (low $K$, low $D_s$) and incompressible thermal noise (high $K$, low $D_s$) from historically assembled complexity (moderate $K$, large $D_s$).
+\end{definition}
+
+\begin{definition}[Functional Equivalence Class and First-Passage Time]
+Let $\Phi: \Omega \to \mathcal{F}$ be an observer homomorphism mapping microstates to functional equivalence classes (e.g., Boolean truth tables up to opcode permutation, or RAF reaction-graph isomorphism classes). Two states $x, y$ share the same functional ``what'' iff $\Phi(x) \cong \Phi(y)$. For any target class $M \subseteq \mathcal{F}$, the first-passage time (``when'') on trajectory $\omega = (X_t)_{t \ge 0}$ is $T_M(\omega) = \inf\{t \ge 0 : \Phi(X_t(\omega)) \cap M \neq \emptyset\}$.
+\end{definition}
+
+\begin{definition}[Prerequisite DAG and Functional Cut-Set]
+A \emph{prerequisite DAG} $\mathcal{G} = (V, E)$ over functional classes has directed edge $(u \to v) \in E$ whenever every dynamically admissible path from initial class $V_0$ to $v$ passes through $u$. A subset $C \subseteq V$ is a \emph{functional cut-set} separating $V_0$ from $V_{\mathrm{target}}$ if every directed walk $V_0 \leadsto V_{\mathrm{target}}$ in $\mathcal{G}$ intersects $C$.
+\end{definition}
+
+\begin{definition}[Axiom-Closure]
+Given primitive rule set $\mathcal{R}$ acting on $\Omega(\mathcal{R})$, the \emph{Axiom-Closure} $\operatorname{Cl}(\mathcal{R})$ is the smallest set of states, effective behaviors, and computable transformations closed under finite (and countable limiting) compositions of transitions generated by $\mathcal{R}$ from initial states in $\Omega(\mathcal{R})$.
+\end{definition}
+
+\begin{definition}[Nested Simulation Chain]
+A \emph{nested world chain} $W_0 \supset W_1 \supset \dots \supset W_D$ is a hierarchy in which physical host $W_0$ allocates operational budget $B_0 < \infty$ and each level $W_d$ faithfully simulates $W_{d+1}$ using budget $B_{d+1}$ above an emergence viability floor $B_{\min} > 0$.
+\end{definition}
+
+\subsection{Core Lemmas}
+
+\begin{lemma}[$O(1)$ Rule Universality]
+\label{lem:univ}
+There exist rule sets $\mathcal{R}$ with $K(\mathcal{R}) = O(1)$ that are Turing-universal \citep{turing1936,cook2004}. In particular, any von Neumann self-replicating instruction set with conditional branching, head motion, copy primitives, and bitwise \texttt{NAND} simulates an arbitrary Turing machine $M$ on input $w$ with polynomial overhead.
+\end{lemma}
+\begin{proof}
+\citet{cook2004} proved that elementary cellular automaton Rule~110 (an 8-bit transition table, $K(\mathcal{R}_{110}) = O(1)$) simulates cyclic tag systems and hence arbitrary Turing machines. Likewise, \texttt{NAND} is a functionally complete Boolean basis, and register/stack manipulation with conditional jumps simulates counter machines, which are Turing-universal.
+\end{proof}
+
+\begin{lemma}[Error Catastrophe and Thermal-Melt Information Collapse]
+\label{lem:collapse}
+In stochastic systems parameterized by variation/temperature $\theta$, let $\sigma > 1$ denote selective superiority and $L_{\mathrm{eff}}$ denote effective heritable length \citep{eigen1971}. Above Eigen's error threshold $\mu > \mu_c \approx (\ln \sigma)/L_{\mathrm{eff}}$, or above thermal dissociation where cleavage exceeds catalyzed ligation ($k_{\mathrm{clv}}(T) > k_{\mathrm{lig}}^{\mathrm{cat}}(T)$), temporal mutual information $I(X_t; X_{t+\tau})$ \citep{shannon1948} decays exponentially to $0$, driving $K(X_t) \to |X_t|$ and collapsing $D_s(X_t) = O(|X_t|)$.
+\end{lemma}
+\begin{proof}
+When error rate exceeds $\mu_c$, the master sequence loses stationary concentration in quasispecies dynamics \citep{eigen1971}. By the data-processing inequality \citep{shannon1948}, $I(X_t; X_{t+\tau}) \le I_{\max} e^{-\kappa \tau} \to 0$, so $X_t$ approaches maximal-entropy noise whose shortest description is essentially \texttt{print(X\_t)} itself, running in linear time $O(|X_t|)$.
+\end{proof}
+
+\begin{lemma}[Nucleation Waiting-Time Dispersion]
+\label{lem:cv}
+If reaching milestone $M$ requires crossing $k \ge 1$ independent rare nucleation barriers with hazard rates $\lambda_1, \dots, \lambda_k \ll 1$, then $T_M = \sum_{j=1}^k \Delta T_j$ satisfies $\operatorname{CV}(T_M) = \sigma(T_M)/\mathbb{E}[T_M] \ge k^{-1/2} > 0$, with $\operatorname{CV}(T_M) \to 1$ whenever a single bottleneck rate dominates.
+\end{lemma}
+\begin{proof}
+For independent exponential/geometric waiting times $\Delta T_j$ with means $\lambda_j^{-1}$ and variances $\lambda_j^{-2}$, Cauchy--Schwarz yields $(\sum_{j=1}^k \lambda_j^{-1})^2 \le k \sum_{j=1}^k \lambda_j^{-2}$, giving $\operatorname{CV}(T_M) = \sqrt{\sum \lambda_j^{-2}} / \sum \lambda_j^{-1} \ge k^{-1/2}$.
+\end{proof}
+
+\begin{lemma}[Cut-Set Necessity and Neutral Dispersion]
+\label{lem:cutset}
+For any cut-set $C$ separating $V_0$ from $V_{\mathrm{target}}$ in prerequisite DAG $\mathcal{G}$, $\mathbb{P}(\Phi(\text{trajectory}) \cap C \neq \emptyset \mid \text{reaches } V_{\mathrm{target}}) = 1$. If each class $[c]_{\cong} \in C$ admits $N_{\mathrm{impl}} \gg 1$ neutral microscopic realizations sampled randomly across independent runs, pairwise syntactic overlap stays $O(1/N_{\mathrm{impl}}) \ll 1$ despite unit functional convergence.
+\end{lemma}
+\begin{proof}
+Every valid evolutionary path to $V_{\mathrm{target}}$ is a directed walk in $\mathcal{G}$ from $V_0$ and must intersect $C$ by definition. Conversely, independent trajectories sample uniformly/stochastically over the combinatorially large fiber $\Phi^{-1}([c]_{\cong})$, yielding low sequence or molecular intersection.
+\end{proof}
+
+\begin{lemma}[Regularization of Combinatorial Growth]
+\label{lem:logistic}
+Unrestricted recombinant growth $dN/dt = c N^\alpha$ ($\alpha > 1$) diverges in finite time $t_c = N_0^{1-\alpha}/[c(\alpha-1)]$, whereas finite carrying capacity $K_j$ at tier $j$ regularizes post-unlock growth into logistic S-curves $N_j(t) = K_j / [1 + ((K_j/N_{j,0})-1)e^{-r_j(t - T_{\mathrm{prereq},j})}]$ \citep{weitzman1998,west1997}.
+\end{lemma}
+\begin{proof}
+Separating variables in $dN/dt = c N^\alpha$ integrates to $N(t) = [N_0^{1-\alpha} - c(\alpha-1)t]^{-1/(\alpha-1)}$, blowing up as $t \uparrow t_c$. Introducing niche capacity $K_j$ yields the Bernoulli/logistic ODE whose explicit solution is the stated sigmoid; summing staggered tiers produces stacked S-curves.
+\end{proof}
+
+\begin{lemma}[Multi-Basin Non-Ergodicity and Structural Closure]
+\label{lem:closure}
+On a multi-well landscape with barrier height $\Delta F$, inter-basin mixing time scales as $\tau_{\mathrm{mix}} \asymp \exp(\Delta F/\theta)$. For horizon $T \ll \tau_{\mathrm{mix}}$, single trajectories lock into proper basin subsets, while structural induction on transition step $t$ confines all reachable states to $\operatorname{Cl}(\mathcal{R})$.
+\end{lemma}
+\begin{proof}
+Freidlin--Wentzell large deviations establish $\tau_{i \to j} \asymp \exp(\Delta F/\theta)$ across barriers $\Delta F$. For Axiom-Closure, $x_0 \in \Omega(\mathcal{R}) \subseteq \operatorname{Cl}(\mathcal{R})$, and $x_{t+1} \in \operatorname{supp}(\mathcal{T}(x_t))$ preserves membership in $\operatorname{Cl}(\mathcal{R})$ by closure under $\mathcal{R}$-transitions.
+\end{proof}
+
+\begin{lemma}[Thermodynamic and Pigeonhole Capacity Decay]
+\label{lem:landauer}
+By Landauer's principle \citep{landauer1961} ($\Delta E_{\min} = k_B T_0 \ln 2$ per bit erasure) and Lloyd's quantum computational bound \citep{lloyd2002} ($B_0 \le 2 E_0 t_0 / \pi\hbar$), a host universe has finite operational capacity $B_0 < \infty$. Simulating one step of a nontrivial subsystem $W_{d+1}$ inside $W_d$ incurs multiplicative overhead $\gamma > 1$ ($B_{d+1} \le B_d/\gamma$), and on finite state spaces of $S_d$ bits, injective proper-subsystem embedding enforces $S_{d+1} \le S_d - 1$.
+\end{lemma}
+\begin{proof}
+Any faithful interpreter storing child microstates plus host execution/error-correction state expends strictly more than one host bit-operation per simulated child bit-operation ($\gamma > 1$). By the Pigeonhole Principle, a proper subsystem of $2^{S_d}$ states cannot injectively encode $2^{S_d}$ states alongside non-trivial host state.
+\end{proof}
+
+\subsection{Main Theorems}
+
+\begin{theorem}[Minimal Complexity $\to$ Unbounded Depth in an Edge-of-Chaos Window]
+\label{thm:1}
+There exist rule sets $\mathcal{R}$ with $K(\mathcal{R}) = O(1)$ generating trajectories $(x_t)_{t \ge 0}$ whose Bennett logical depth $D_s(x_t)$ exceeds every computable function $f(K(\mathcal{R}) + K(x_0))$. Under stochastic noise/temperature $\theta$, sustained depth arises strictly inside an intermediate Edge-of-Chaos window $\theta \in (\theta_{\mathrm{freeze}}, \theta_{\mathrm{melt}})$ \citep{langton1990}.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:univ}, $\mathcal{R}$ embeds an arbitrary Busy Beaver machine $M_n$ of description length $n + c_1$ running for $\Sigma_{\mathrm{BB}}(n)$ steps. If $D_s(x_{T_n}^{(n)}) \le f(K(\mathcal{R}) + K(x_0^{(n)}))$ for a computable $f$, enumerating short programs up to runtime $f(n+c_2)$ would decide halting---contradicting the uncomputability of $\Sigma_{\mathrm{BB}}(n)$ \citep{turing1936,bennett1988}. For $\theta < \theta_{\mathrm{freeze}}$, dynamics freeze onto period-$O(1)$ attractors with $D_s = O(\log t)$; for $\theta > \theta_{\mathrm{melt}}$, Lemma~\ref{lem:collapse} collapses $D_s$ to $O(|x_t|)$. Only in $(\theta_{\mathrm{freeze}}, \theta_{\mathrm{melt}})$ do memory and exploration coexist. \emph{Caveat:} Proving universality establishes sufficiency of minimal laws, not why physical constants fall inside $(\theta_{\mathrm{freeze}}, \theta_{\mathrm{melt}})$.
+\end{proof}
+
+\begin{theorem}[Impossibility of Exact-``When'' Prediction vs.\ Invariant-``What'' Convergence]
+\label{thm:2}
+For Turing-universal $\mathcal{R}$, predicting whether $T_M(x_0) < \infty$ for arbitrary functional milestones $M$ is undecidable, and under stochastic nucleation $\operatorname{CV}(T_M) = \Omega(1)$. Conversely, for any prerequisite cut-set $C$ in $\mathcal{G}$, functional convergence to $[c]_{\cong} \in C$ holds with conditional probability $1$, even as microscopic similarity approaches $0$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:univ}, deciding $T_{F^*}(\eta(M,w)) < \infty$ reduces to the Halting Problem \citep{turing1936}. In stochastic dynamics, Lemma~\ref{lem:cv} establishes $\Omega(1)$ timing dispersion across runs, while Lemma~\ref{lem:cutset} guarantees deterministic cut-set traversal alongside microscopic divergence.
+\end{proof}
+
+\begin{theorem}[Cumulative Memory Ratchets and Combinatorial Acceleration]
+\label{thm:3}
+When retained modules $M_t$ ($N(t)=|M_t|$) catalyze or recombine into adjacent-possible states at order $\alpha \ge 1$, discovery exhibits an ignition jump $\lambda_{\mathrm{post}} \gg \lambda_{\mathrm{pre}}$ regularized by finite niche capacities into stacked S-curves. Removing stepping-stone retention or catalysis reduces $\alpha \to 0$, collapsing depth-$d$ assembly probabilities as $O(\epsilon^d)$.
+\end{theorem}
+\begin{proof}
+Follows directly from Lemma~\ref{lem:logistic}: prior to crossing prerequisite module $m^*$, nucleation occurs at spontaneous baseline $\lambda_{\mathrm{pre}}$; once $m^*$ enters $M_t$, heritable/catalytic amplification multiplies adjacent reaction rates until logistic saturation at $K_j$. Without intermediate stabilization ($\beta = 1$), simultaneous assembly of $d$ neutral steps scales as $(\mu \tau_{\mathrm{loss}})^d$.
+\end{proof}
+
+\begin{theorem}[Counterfactual Discovery (``What Earth Missed'') and Axiom-Closure]
+\label{thm:4}
+For $T \ll \tau_{\mathrm{mix}}$, a single world $w_1$ misses a strictly positive expected fraction of reachable basins $\sum_i (1-p_i)[1-(1-p_i)^{W-1}] > 0$ recoverable across $W$ parallel worlds. Transplanting an alien invention $\sigma^*$ bypasses nucleation barrier $\Delta F$ and persists whenever local net growth $r(\sigma^* \mid w_1) > \bar{r}(w_1)$ \citep{geritz1998}. Nevertheless, $\operatorname{Emergent}(w, T) \subseteq \operatorname{Cl}(\mathcal{R})$ for all $W, T$.
+\end{theorem}
+\begin{proof}
+Follows from Lemma~\ref{lem:closure}: non-ergodic lock-in guarantees positive miss probability $(1-p_i)$ per basin $i$, while coupon-collector coverage monotonically increases with $W$. Ecological invasion requires positive invasion fitness $r(\sigma^* \mid w_1) - \bar{r}(w_1) > 0$ \citep{geritz1998}---predicting that saturated, co-adapted ecosystems can reject transplants! Structural induction proves the Axiom-Closure boundary.
+\end{proof}
+
+\begin{theorem}[Finite Thermodynamic Ceiling on Nested Worlds]
+\label{thm:5}
+Any nested simulation chain $W_0 \supset W_1 \supset \dots \supset W_D$ satisfying $B_d \ge B_{\min} > 0$ and per-level overhead $\gamma > 1$ obeys
+\begin{equation}
+D \le D_{\max} = \left\lfloor \frac{\log(B_0 / B_{\min})}{\log \gamma} \right\rfloor < \infty.
+\end{equation}
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:landauer}, $B_D \le B_0 \gamma^{-D}$. Enforcing $B_D \ge B_{\min}$ yields $\gamma^D \le B_0/B_{\min}$; taking logarithms ($\ln\gamma > 0$) gives $D \le \lfloor \log(B_0/B_{\min})/\log\gamma \rfloor < \infty$.
+\end{proof}
+
+\begin{theorem}[Minimal-Rule Physical Ladder Equivalence $W_1\text{--}W_7$]
+\label{thm:6}
+In any spatial thermodynamic universe $\mathcal{U}_{\mathrm{phys}}$ combining autocatalytic synthesis ($W_1$), bounded compartmentalization ($W_2$), trophic/dissipative energy harvesting ($W_3$), exothermic oxidation and thermal bond-softening ($W_4$), local diffusing waves ($W_5$), persistent surface gradients ($W_6$), and internal recurrent memory ($W_7$), the transitions $W_1 \to W_2 \to \dots \to W_7$ form an ordered prerequisite DAG cut-set cascade \citep{maynardsmith1995,hordijk2004,conant1970,england2013}. Selective ablation of the physical carrier for rung $k$ selectively collapses rung $k$ and its strict dependents.
+\end{theorem}
+\begin{proof}
+$W_1$ autocatalysis is a prerequisite for $W_2$ vesicle nucleation when spontaneous synthesis sits below $C_{\mathrm{crit}}$. $W_2$ living consumers are prerequisites for $W_3$ predation/scavenging, $W_4$ motor-driven fuel piling/ignition, $W_5$ acoustic wave signaling, $W_6$ spatial shelter/mark construction, and $W_7$ recurrent internal regulation---where by the Good Regulator Theorem \citep{conant1970}, effective survival under seasonal/spatial flux favors internal states $h_t$ correlated with future environmental states $E_{t+\Delta}$.
+\end{proof}
+
+\section{Computational and Chemical Substrates: Universe~A and Universe~B}
+\label{sec:ab}
+
+\subsection{Universe~A: Minimal 22-Opcode Digital Evolution}
+
+Universe~A (\texttt{sim\_universe\_a.cpp}) simulates a $30 \times 30$ toroidal grid ($900$ virtual CPUs) executing a minimal 22-instruction ISA (\texttt{abc<>pqxswrl+-~oiAdCSm}) for $120{,}000$ updates ($\mu = 0.008$ copy mutation, $0.05$ indel rate). Every run starts from a pure 50-instruction self-replicator containing \emph{zero} logic (\texttt{NAND}), arithmetic (\texttt{ADD}, \texttt{SUB}, \texttt{SHIFT}), or \texttt{IO} instructions. Under a zero-mutation control (\texttt{--mode verify\_clone}), all $900$ cells replicate identically with \texttt{tasks=0} and gestation $238$ cycles.
+
+\begin{itemize}
+  \item \textbf{Edge of Chaos (Figure~\ref{fig:eoc}A):} Across $12$ mutation rates $\times 16$ worlds ($192$ worlds), frozen regimes ($\mu \le 0.0005$) yield $0\%$ Tier~3+ discovery and merit $50.0\text{--}57.5$; an intermediate Goldilocks window peaks at $\mu^* = 0.012$ for mean distinct end tasks ($1.50$, $68.75\%$ Tier~3+) and $\mu = 0.035$ for Tier~3+ discovery ($81.25\%$, median merit $6474.04$); at $\mu = 0.12$, Eigen error catastrophe collapses Tier~3+ discovery to $0\%$ and merit to $21.84$.
+  \item \textbf{``What, Not When'' Convergence (Figure~\ref{fig:conv}A1--A2):} Across $N=100$ standard worlds, $12$ of $18$ tasks are discovered and $63/100$ reach Tier~3/4. Arrival times span the full horizon: Tier~1 ($58/100$, median $35{,}609$, IQR $56{,}224.8$), Tier~2 ($39/100$, median $45{,}635$, IQR $67{,}453.5$), Tier~3 ($31/100$, median $48{,}966$, IQR $60{,}467.0$), Tier~4 ($63/100$, median $37{,}520$, IQR $47{,}688.0$). Across $n=990$ champion pairs ($45$ surviving Tier~3/4 worlds), pairwise normalized Levenshtein genome similarity has median $0.2159$ (IQR $0.0780$; identical $0.2159$ over $n=968$ shared-task pairs), whereas functional task Jaccard similarity is median $0.6000$ (IQR $0.3500$).
+  \item \textbf{Ratchet \& Transplants (Figures~\ref{fig:ratchet}A, \ref{fig:miss}A1--A2):} A single world ($W=1$) covers only $28.83\%$ of the $12$ discoverable tasks ($71.17\%$ missed; median $11/12$ missed), rising to $78.13\%$ at $W=10$. In $N=30$ paired split-world transplants (split at $90{,}000$ updates), alien genotypes persisted in $28/30$ ($93.33\%$) worlds, raising end max merit from median $100.0$ (unmodified) and $82.0$ (sham) to $1{,}048{,}576.0$ (Wilcoxon $p = 6.40 \times 10^{-6}$ vs.\ unmodified, $p = 3.74 \times 10^{-6}$ vs.\ sham; Mann--Whitney $U = 849.5, p = 1.23 \times 10^{-9}$; sham vs.\ unmodified $p = 0.7038$), and distinct tasks from median $0.0$ to $2.0$ (Wilcoxon $p = 9.75 \times 10^{-6}$ vs.\ sham).
+\end{itemize}
+
+\subsection{Universe~B: Dead-Soup Artificial Chemistry and Hordijk--Steel RAFs}
+
+Universe~B (\texttt{sim\_universe\_b.cpp}) initializes a well-mixed chemostat ($V = 2000$) from $100\%$ raw monomers $\{A,B,C\}$ (zero polymers, zero catalysts), governed by a $3 \times 3$ bond stability matrix, complementation ($A \leftrightarrow B, C \leftrightarrow C$), Arrhenius ligation ($k_{\mathrm{lig}0} = 0.017, E_{\mathrm{act}} = 0.75$), cleavage ($k_{\mathrm{clv}0} = 0.10$), and template lock-and-key catalysis ($k_{\min} = 3, \text{cat\_base} = 10.5$). An independent Python verifier proved Hordijk--Steel food-generated ($F=\{L \le 2\}$) and reflexive-catalysis axioms \citep{hordijk2004} across all $81$ surviving-RAF worlds ($350$ reactions) in \texttt{ub\_ensemble.json}.
+
+\begin{itemize}
+  \item \textbf{Edge of Chaos (Figure~\ref{fig:eoc}B):} Across $12$ temperatures $\times 16$ worlds ($192$ worlds), frozen ice ($T \le 0.35$) yields $0\%$ M3 RAF ignition, Goldilocks peak $T^* = 1.00$ achieves $100\%$ M3 RAF ($81.25\%$ M5 hierarchy, mean RAF size $4.44$), and thermal melt ($T = 3.20\text{--}4.50$) collapses M3 to $12.5\text{--}18.75\%$ and M5 to $0\text{--}6.25\%$.
+  \item \textbf{Convergence \& No-Catalysis Control (Figure~\ref{fig:conv}B1--B2):} Across $N=100$ worlds, milestones M1--M5 reach $100\%$ (med $240$, IQR $160$), $100\%$ (med $320$, IQR $290$), $100\%$ (med $320$, IQR $200$; min $160$), $66\%$ (med $1180$, IQR $670$), and $62\%$ (med $920$, IQR $640$). Across $n=3240$ pairs of $81$ surviving-RAF worlds, RAF molecule Jaccard overlap has median $0.0000$ (mean $0.1378$) while milestone Jaccard is median $0.8000$ (mean $0.8174$). Under \texttt{--no-catalysis} ($N=30$), M1 reaches $30/30$ while M2--M5 collapse to $0/30$ (M3 Fisher $p = 3.83 \times 10^{-30}$; M5 $p = 7.02 \times 10^{-11}$).
+  \item \textbf{Acceleration \& Transplants (Figures~\ref{fig:ratchet}B, \ref{fig:miss}B1--B2):} Post-RAF novel length-6+ polymer discovery accelerates from median $0.0341$/step to $0.0571$/step (median speedup $1.5619\times$, Wilcoxon $p = 6.82 \times 10^{-15}$). A single world misses $99.00\%$ of rare high-specificity catalysts ($W=1$ covers $1.00\%$). In $N=30$ paired catalyst transplants, alien catalysts double catalytic flux ($0.0291$ vs.\ $0.0153$ sham, Wilcoxon $p = 1.73 \times 10^{-6}$) and elevate post-split novel length-6+ polymers from median $27.5$ (unmodified) and $35.0$ (sham) to $119.0$ in $30/30$ pairs (Wilcoxon $p = 1.73 \times 10^{-6}$; Mann--Whitney $U = 900.0, p = 2.94 \times 10^{-11}$).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Summary of Universe~A (Digital ISA) and Universe~B (Dead-Soup RAF Chemistry) experimental tests.}
+\label{tab:ab}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Experiment & Primary Metric (Med / Rate) & Control / Contrast & Two-Sided Test \\
+\midrule
+UA Phase Sweep ($N=192$) & Peak tasks $1.50$ ($\mu^*=0.012$) & Frozen $0\%$ / Melt $0\%$ T3+ & Bell-shaped window \\
+UA Convergence ($N=100$) & Task Jaccard $0.600$ & Genome Levenshtein $0.216$ & $n=990$ pairs \\
+UA Transplants ($N=30$) & Alien merit $1{,}048{,}576$ ($93.3\%$ pers.) & Sham $82$ / Unmod $100$ & Wilcoxon $p=3.74\times 10^{-6}$ \\
+UB Phase Sweep ($N=192$) & Peak M3 $100\%$, M5 $81.3\%$ ($T^*=1.0$) & Ice $0\%$ / Melt $12.5\text{--}18.8\%$ & Arrhenius window \\
+UB No-Cat Control ($N=30$) & Standard M3 $100/100$ & No-Catalysis M3 $0/30$ & Fisher $p=3.83\times 10^{-30}$ \\
+UB Ratchet ($N=100$) & Speedup $1.56\times$ ($0.0341 \to 0.0571$) & Pre- vs.\ Post-RAF rate & Wilcoxon $p=6.82\times 10^{-15}$ \\
+UB Transplants ($N=30$) & Alien $\text{poly}_6$ $119.0$ ($30/30$ wins) & Sham $35.0$ / Unmod $27.5$ & MWU $p=2.94\times 10^{-11}$ \\
+Theorem~5 Bound & Lloyd $B_0=10^{120}, B_{\min}=10^6$ & $\gamma \in \{10^1, 10^2, 10^3, 10^6\}$ & $D_{\max} \in \{114,57,38,19\}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig1_edge_of_chaos.png}
+  \caption{Edge-of-Chaos phase transitions in Universe~A (left) and Universe~B (right), showing complexity emergence strictly between frozen stasis and chaotic meltdown ($N=16$ worlds per parameter).}
+  \label{fig:eoc}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig2_what_not_when_convergence.png}
+  \caption{Theorem~2 asymmetry across $N=100$ worlds per universe: wide timing variance (``when'') alongside high functional convergence (``what'') and low sequence/molecular overlap (``how'').}
+  \label{fig:conv}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig3_acceleration_ratchet.png}
+  \caption{Theorem~3 memory ratchets and negative controls in Universe~A (left) and Universe~B (right).}
+  \label{fig:ratchet}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig4_what_earth_missed_transplant.png}
+  \caption{Theorem~4 counterfactual discovery curves (top) and controlled sham-vs-alien transplants (bottom) in Universe~A and Universe~B.}
+  \label{fig:miss}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig5_nested_worlds_bound.png}
+  \caption{Theorem~5 finite thermodynamic and information-theoretic nesting ceiling $D_{\max}$ across operational budgets up to Lloyd's observable-universe bound ($10^{120}$ ops).}
+  \label{fig:t5}
+\end{figure}
+
+\section{Embodied Pure-Physics Substrates: Grid-Earth, Hearth-World, and OMNI-WORLD}
+\label{sec:embodied}
+
+To test whether embodied ecological, thermal, linguistic, and cognitive transitions emerge without hardcoded objectives, all three embodied simulators obey a strict pure-physics invariant: \emph{zero} role, fire, language, shelter, or intelligence labels or rewards appear inside \texttt{run\_tick()}, verified programmatically with comments stripped.
+
+\subsection{Grid-Earth: Spatial Trophic Ecology and Divergent Dialects}
+
+Grid-Earth (\texttt{sim\_grid\_earth.cpp}) simulates a $64 \times 64$ toroidal grid with drifting sunlight waves, saturating tile energy ($\le 12.0$), floor detritus ($\le 40.0$), and diffusing 8-pitch acoustic waves, populated initially by $180$ random-weight $12 \to 8 \to 8$ \texttt{tanh} RNN blobs. Energy conservation holds to \texttt{max\_energy\_err} $= 2.66 \times 10^{-6} < 10^{-3}$. Across $W=50$ worlds ($16{,}000$ ticks, $0/50$ extinct, median end population $886.0$, IQR $103.0$):
+\begin{itemize}
+  \item \textbf{Convergent Ecological Ladder:} \texttt{E1\_sun\_tracking} $50/50$ ($100\%$, med $250$), \texttt{E2\_predation} $50/50$ ($100\%$, med $500$), \texttt{E3\_scavenging} $50/50$ ($100\%$, med $250$), \texttt{E4\_arms\_race} $47/50$ ($94\%$, med $2500$), and \texttt{E5\_proto\_language} $39/50$ ($78\%$, med $500$).
+  \item \textbf{Dialect Divergence vs.\ No-Signal Control ($W=20$):} Evolved emit mutual information (\texttt{mi\_emit\_end} med $0.0251$ vs.\ $0.0000$, MWU $p = 5.01 \times 10^{-11}$) and hear mutual information (\texttt{mi\_hear\_end} med $0.0206$ vs.\ $0.0000$, MWU $p = 5.01 \times 10^{-11}$) exceed the mute control ($E_5 = 0/20$), while sun-tracking correlation improves (\texttt{sun\_corr\_end} $0.6839$ vs.\ $0.6431$, MWU $p = 3.93 \times 10^{-2}$). Across $1{,}225$ world pairs, dominant pitch mappings over 4 contexts disagree in \textbf{$82.29\%$} of slots (only $17.71\%$ agreement).
+\end{itemize}
+
+\subsection{Hearth-World: Three-Stage Fire Emergence from Pure Thermodynamics}
+
+Hearth-World (\texttt{sim\_hearth\_world.cpp}) runs on a $48 \times 48$ grid with seasonal cooling ($\alpha_{\mathrm{diff}} = 0.15, \alpha_{\mathrm{cool}} = 0.085$), raw biomass $F$ ($22\%$ digestive yield), Arrhenius bond-softening $F \to U$ in warm halos $T \in [1.0, 5.5]$ ($dU \propto k_{\mathrm{soften}} e^{-1.5/T} F$, yielding $90\%$ metabolic efficiency \citep{wrangham2009}), and exothermic oxidation ($T \ge T_{\mathrm{ign}} = 3.40$, $Q = 16.0$). Lightning sparks occur \emph{only} during $t < 11{,}200$; the final $30\%$ is a \textbf{Zero-Lightning Era} (\texttt{lightning = 0}). Creatures ($14 \to 10 \to 8$ RNN, $338$ weights) have neutral \texttt{work\_front} friction ($dT_{\mathrm{work}} = 1.24$): \texttt{verify\_physics} confirms $2$ cold strokes reach $2.1886 < 3.4000$ while $4$ consecutive strokes cross $3.4811 \ge 3.4000$.
+
+Across $W=40$ evolved worlds vs.\ Empty ($W=20$), Clueless non-evolving brains ($W=20$), and No-Exothermic ($Q=0$, $W=20$) controls (Figure~\ref{fig:fire}):
+\begin{itemize}
+  \item \textbf{Stage 1 (Pyrophilia):} $15/40$ ($37.5\%$) evolved worlds pass vs.\ $0/20$ Empty/No-Exothermic (Fisher $p = 1.07 \times 10^{-3}$), with median winter halo enrichment $1.85\times$ (vs.\ Empty $p = 1.73 \times 10^{-10}$, No-Exothermic $p = 3.79 \times 10^{-7}$).
+  \item \textbf{Stage 2 (Fire-Tending):} $32/40$ ($80.0\%$) pass, extending mean hotspot duration from $131.8$ ticks (Empty) to $185.0$ ticks (MWU $p = 1.12 \times 10^{-6}$; vs.\ No-Exothermic $0.16$ ticks, $p = 3.74 \times 10^{-10}$).
+  \item \textbf{Stage 3 (Zero-Lightning Fire-Making):} $34/40$ ($85.0\%$) evolved worlds spark \textbf{$704$ sustained Zero-Lightning fires} (median $10.5$, IQR $21.8$), decisively beating Clueless ($8/20 = 40.0\%$, sum $109$, med $0.0$; Fisher $p = 7.04 \times 10^{-4}$, MWU $p = 1.98 \times 10^{-3}$), No-Exothermic ($1/20 = 5.0\%$, sum $1$; Fisher $p = 1.49 \times 10^{-9}$, MWU $p = 4.44 \times 10^{-8}$), and Empty ($0/20$; Fisher $p = 5.49 \times 10^{-11}$). Evolved worlds also consume more cooked energy $U$ ($72{,}144.7$ vs.\ No-Exothermic $64{,}651.2$, MWU $p = 2.29 \times 10^{-3}$, and Clueless $62{,}451.2$, MWU $p = 0.0439$).
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig_fire_emergence.png}
+  \caption{Hearth-World 3-stage emergence: Stage~1 warmth-seeking, Stage~2 hotspot extension, Stage~3 Zero-Lightning creature ignitions ($704$ vs.\ $109$ clueless / $1$ no-fire / $0$ empty), and winter population.}
+  \label{fig:fire}
+\end{figure}
+
+\subsection{OMNI-WORLD: All 7 Universal Transitions from $\text{pop}=0$ Dead Soup}
+
+OMNI-WORLD (\texttt{sim\_omni\_world.cpp}) unifies prebiotic chemistry ($M=1.0, C=F=U=0, \text{pop}=0$), vesicle encapsulation ($C \ge 2.2, M \ge 1.2$), seasonal thermodynamics, exothermic oxidation ($T_{\mathrm{ign}} = 3.40$, Zero-Lightning Era $t \ge 15{,}000$, piled-fuel friction $F \ge 2.25$ strictly above wild grass $1.95$, Arrhenius softening $T \ge 1.20$), acoustic waves $S$, durable surface marks $K$ (half-life $\sim 100$ ticks), windbreak wall insulation ($F_{\mathrm{nbr}} \ge 2.15$), and $16 \to 12 \to 10$ \texttt{tanh} RNNs ($478$ weights) over $22{,}000$ ticks.
+
+\begin{table}[t]
+\centering
+\caption{OMNI-WORLD ($W=40$ from $\text{pop}=0$) vs.\ 5 strict ablation controls ($W=16$ each; two-sided Fisher/MWU tests).}
+\label{tab:omni}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Condition ($n$) & $W_1$ & $W_2$ & $W_3$ & $W_4$ & $W_5$ & $W_6$ & $W_7$ & Key Continuous Metric & Key p-value vs.\ Evolved \\
+\midrule
+Evolved ($40$) & $100\%$ & $100\%$ & $97.5\%$ & $80.0\%$ & $100\%$ & $97.5\%$ & $37.5\%$ & \texttt{zl\_sust} sum=$952$ (med $7.5$) & $0/40$ extinct; \texttt{pop\_end} med $474.5$ \\
+No-Catalysis ($16$) & $0\%$ & $0\%$ & $0\%$ & $0\%$ & $0\%$ & $0\%$ & $0\%$ & Zero life (\texttt{pop=0}) & Fisher $p \le 1.77\times 10^{-8}$ ($W_1\text{--}W_6$) \\
+Clueless ($16$) & $100\%$ & $100\%$ & $100\%$ & $25.0\%$ & $100\%$ & $62.5\%$ & $25.0\%$ & \texttt{zl\_sust} sum=$9$; $56.3\%$ extinct & \texttt{zl\_sust} MWU $p=3.17\times 10^{-5}$; $W_6$ $p=1.43\times 10^{-3}$ \\
+No-Exothermic ($16$) & $100\%$ & $100\%$ & $93.8\%$ & $56.3\%$ & $100\%$ & $93.8\%$ & $43.8\%$ & \texttt{zl\_sust} sum=$149$ (med $1.0$) & \texttt{zl\_sust} MWU $p=5.96\times 10^{-3}$ \\
+No-Signals ($16$) & $100\%$ & $100\%$ & $100\%$ & $81.3\%$ & $0\%$ & $93.8\%$ & $56.3\%$ & \texttt{mi\_emit/hear} $= 0.0000$ & $W_5$ Fisher $p=2.40\times 10^{-14}$ \\
+No-Marks ($16$) & $100\%$ & $100\%$ & $93.8\%$ & $87.5\%$ & $100\%$ & $0\%$ & $43.8\%$ & \texttt{mi\_mark} $= 0.0000$ & $W_6$ Fisher $p=4.08\times 10^{-13}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+As summarized in Table~\ref{tab:omni} and Figure~\ref{fig:omni}, all $40$ Evolved worlds nucleate autocatalytic soup ($W_1$, median tick $200$), pinch off living protocells from $\text{pop}=0$ ($W_2$, median $225$), organize food webs ($W_3$, $97.5\%$, median $2000$), evolve acoustic signaling ($W_5$, $100\%$, median $1000$) with \textbf{$80.8\%$ cross-world dialect divergence} across $741$ world pairs (net excess \texttt{mi\_emit} med $0.00785$, \texttt{mi\_hear} med $0.00980$), build windbreaks and read surface marks ($W_6$, $97.5\%$, median $5500$; shelter enrichment $1.192\times$, \texttt{mi\_mark} med $0.0040$), and ignite $952$ Zero-Lightning fires ($W_4$, $80.0\%$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig_full_evolution_ladder.png}
+  \caption{OMNI-WORLD unified 7-rung emergence from $\text{pop}=0$ dead soup across $W=40$ worlds and five ablation controls.}
+  \label{fig:omni}
+\end{figure}
+
+\section{Cross-Project Synthesis, Negative Results, and Scope}
+\label{sec:synthesis}
+
+\subsection{Cross-Substrate Synthesis: Open-Niche Rescue vs.\ Ecological Immunity}
+Comparing all five substrates highlights an important structural distinction regarding Theorem~\ref{thm:4}: in open or modular computational/chemical landscapes (Universe~A and Universe~B), alien transplants succeed overwhelmingly ($93.3\%$ persistence in A; $30/30$ synthesis wins in B) because unvisited basins offer large fitness/flux advantages. In contrast, in crowded, co-adapted Grid-Earth ecosystems ($\sim 880$ residents including $\sim 275$ native hunters), $19/20$ alien invasions were repelled by native competition, with only \textbf{Pair~\#11} (\texttt{earth=5011} + \texttt{alien=5005}) establishing $56$ alien descendants ($6.2\%$ of \texttt{pop\_end=903}; overall median alien descendants $0.0$). Evolutionary rescue is therefore strongly conditioned by niche saturation.
+
+\subsection{Transparent Negative and Marginal Findings}
+\label{sec:negatives}
+Rigorous reporting requires highlighting every hypothesis that yielded null, marginal, or nuanced results:
+\begin{enumerate}
+  \item \textbf{Universe~A Stepping-Stone Ablation \& Speedup:} Removing Tier~1/2 stepping-stone merit (\texttt{N=50}) reduced Tier~3+ initial discovery only modestly ($63\% \to 58\%$, Fisher $p = 0.5960$) and pre- vs.\ post-threshold speedup ($1.42\times$) had Wilcoxon $p = 0.2468$. Because arithmetic tasks (\texttt{SUM2}, \texttt{DIFF2}) can be unlocked via direct \texttt{IO} + \texttt{ADD}/\texttt{SUB} mutations without passing through \texttt{NOT}/\texttt{NAND}, stepping-stone selection mainly governed \emph{retention} (end-sustained Tier~4 dropped $43\% \to 32\%$; mean tasks $1.14 \to 0.70$) rather than raw first appearance.
+  \item \textbf{Grid-Earth Transplant Resistance:} Only $1/20$ ($5\%$) alien introductions persisted in saturated native ecologies, showing ecological immunity rather than universal alien dominance.
+  \item \textbf{Hearth-World Marginal \& Null Metrics:} Evolved winter halo enrichment ($1.85\times$) vs.\ Clueless ($1.16\times$) was marginal under a two-sided Mann--Whitney test ($p = 0.0631$; Stage~1 pass $p = 0.3950$). Clueless worlds showed a higher raw \texttt{fueling\_enrichment} ratio ($8.12\times$ vs.\ $2.84\times$, $p = 0.0104$) and comparable hotspot duration ($182.0$ vs.\ $185.0$, $p = 0.7360$) because short-lived random blobs dropped fuel mostly where they spawned near lightning fires without wide cold-tile foraging (\texttt{cold\_drops} $1612.5$ vs.\ $3556.5$). Mean winter population did not differ significantly between Evolved ($166.5$) and No-Exothermic ($153.4$, $p = 0.5671$).
+  \item \textbf{OMNI-WORLD $W_7$ Predictive Gain and Zero Nonlinear Synergy:} While $31/40$ ($77.5\%$) Evolved OMNI-WORLD runs achieved positive internal state prediction gain ($\Delta R^2_{t+8}$ median $+0.0028$, beating \texttt{no\_catalysis} $p = 7.36 \times 10^{-4}$), comparison against surviving Clueless RNNs (median $0.0000$, $7/16$ positive) was non-significant ($p = 0.2299$, strict $W_7$ pass $37.5\%$ vs.\ $25.0\%$, $p = 0.5344$), partly because $9/16$ clueless runs went extinct leaving small populations ($1\text{--}7$) with trivial linear echoes. Nonlinear multi-cue synergy \texttt{w7\_synergy\_bits} remained \textbf{\texttt{0.0000}} (mean $0.00023$), showing no emergence of higher-order XOR cue integration. Additionally, dying Clueless runs inflated ratio metrics (\texttt{winter\_halo\_enrich} $15.86\times$ vs.\ $1.77\times$, $p = 1.94 \times 10^{-5}$; \texttt{winter\_shelter\_enrich} $3.61\times$ vs.\ $1.19\times$, $p = 1.98 \times 10^{-8}$) due to $56.3\%$ extinction and tiny denominators, even while acoustic/mark mutual information medians collapsed to $0.0000$ ($p \le 2.71 \times 10^{-4}$).
+\end{enumerate}
+
+\subsection{Scope, Non-Claims, and Reproducibility}
+\label{sec:scope}
+All five universes are minimal toy models designed to eliminate hidden objective engineering; they prove \emph{sufficiency} of simple local laws to generate an invariant functional ladder, not physical equivalence to prebiotic RNA chemistry, carbon--oxygen combustion, human syntax, or silicon AI. By Theorem~\ref{thm:4}, no parallel run discovers laws outside $\operatorname{Cl}(\mathcal{R})$; by Theorem~\ref{thm:5}, nested simulations remain strictly finite; and no simulation can adjudicate metaphysical questions (architect intent vs.\ anthropic selection) or calibrate exact historical odds for Earth's single $N=1$ evolutionary trajectory. Complete $C\text{++}20$ sources, Python verifiers, datasets, and offline interactive HTML5 sandboxes are archived in the accompanying reproducibility package.
+
+\section{Conclusion}
+
+Across formal theory and five independent pure-physics simulators, we find consistent evidence for the ``What, Not When'' principle: minimal local rules inside an Edge-of-Chaos regime reliably drive systems across the same functional bottleneck ladder---from autocatalysis and abiogenesis through trophic food webs, zero-lightning fire-making, divergent signaling dialects, and physical shelters---while arrival times, microscopic genomes/chemistries, and local conventions remain historically contingent, strictly bounded by Axiom-Closure and finite thermodynamic nesting limits.
+
+\section*{Declarations}
+
+\paragraph{Code and Data Availability:} Complete $C\text{++}20$ simulator sources (\texttt{sim\_universe\_a.cpp} through \texttt{sim\_omni\_world.cpp}), Python verification suites, statistical analysis scripts, and build instructions (\texttt{g++ -std=c++20 -O3 -Wall -Wextra -pthread}, Python 3.12 with \texttt{numpy}, \texttt{scipy}, \texttt{matplotlib}) are archived in the accompanying \texttt{reproducibility\_bundle.zip} alongside the preprint record and the author's GitHub profile (\href{https://github.com/canoir}{\texttt{https://github.com/canoir}}).
+
+\paragraph{Funding:} This work was conducted as self-funded independent research with no external grant support.
+
+\paragraph{Competing Interests:} The author declares no competing financial or non-financial interests.
+
+\paragraph{AI-Assisted Research and Software Disclosure:} AI coding and editorial assistants were utilized to help implement the $C\text{++}20$ simulation engines, automated verification tests, statistical plots, and manuscript formatting. The author originated the core theoretical questions, directed all experimental designs and controls, inspected all empirical and mathematical outputs, and takes full scientific responsibility for every claim in this manuscript.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
